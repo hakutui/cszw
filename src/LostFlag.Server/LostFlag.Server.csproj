@@ -1,0 +1,260 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>1.0.29</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <LostFlagEvent1TenStage Condition="'$(LostFlagEvent1TenStage)' == ''">false</LostFlagEvent1TenStage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Content\npc-rescue-fixed-v1.json" Condition="Exists('Content\npc-rescue-fixed-v1.json')" LogicalName="LostFlag.NpcRescueCatalog" />
+    <Content Update="Development\**\*" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Content\ruin-shard-offers-evidence.json" Condition="Exists('Content\ruin-shard-offers-evidence.json')" LogicalName="LostFlag.RuinShardOffers" />
+    <EmbeddedResource Include="Content\shared-rerun-event-bonuses-740.json" Condition="Exists('Content\shared-rerun-event-bonuses-740.json')" LogicalName="LostFlag.SharedRerunEventBonuses" />
+    <EmbeddedResource Include="Content\battle-start-mechanisms-740.json" Condition="Exists('Content\battle-start-mechanisms-740.json')" LogicalName="LostFlag.BattleStartMechanisms" />
+    <Content Update="Content\recovered-events-740.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\rescue-request-settings-local-event-v1.json" Condition="Exists('Content\rescue-request-settings-local-event-v1.json')"
+                      LogicalName="LostFlag.LocalRescueRequestSettings" />
+    <EmbeddedResource Include="Content\rescue-request-settings-local-ruin-v1.json" Condition="Exists('Content\rescue-request-settings-local-ruin-v1.json')"
+                      LogicalName="LostFlag.LocalRuinRescueRequestSettings" />
+    <PackageReference Include="Npgsql" Version="8.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Storage\Migrations\*.sql" />
+    <EmbeddedResource Include="Content\holiday-letters-chongyang-2026.json" Condition="Exists('Content\holiday-letters-chongyang-2026.json')" LogicalName="LostFlag.HolidayLetters" />
+    <EmbeddedResource Include="Content\event-pt-shop-supplements-20261020.json" Condition="Exists('Content\event-pt-shop-supplements-20261020.json')" LogicalName="LostFlag.EventPtShopSupplements" />
+    <Content Update="Content\holiday-letters-annual-2026-2037.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\unit-voice-unlocks-master57201-v1.json" Condition="Exists('Content\unit-voice-unlocks-master57201-v1.json')"
+                      LogicalName="LostFlag.UnitVoiceUnlocks" />
+    <EmbeddedResource Include="Content\event-drop-master-57601.json" Condition="Exists('Content\event-drop-master-57601.json')"
+                      LogicalName="LostFlag.EventBattleDrops" />
+    <EmbeddedResource Include="Content\followup-event-drop-master-740.json" Condition="Exists('Content\followup-event-drop-master-740.json')"
+                      LogicalName="LostFlag.FollowupEventDrops" />
+    <EmbeddedResource Include="Content\red-white-battle-drops-57601.json" Condition="Exists('Content\red-white-battle-drops-57601.json')"
+                      LogicalName="LostFlag.RedWhiteBattleDrops" />
+    <EmbeddedResource Include="Content\launch-event-missions-master57201-v1.json" Condition="Exists('Content\launch-event-missions-master57201-v1.json')"
+                      LogicalName="LostFlag.LaunchEventMissions" />
+    <EmbeddedResource Include="Content\followup-event-missions-740.json" Condition="Exists('Content\followup-event-missions-740.json')"
+                      LogicalName="LostFlag.FollowupEventMissions" />
+    <EmbeddedResource Include="Content\specialized-gameplay-missions-native-v1.json" Condition="Exists('Content\specialized-gameplay-missions-native-v1.json')"
+                      LogicalName="LostFlag.SpecializedMissions" />
+    <EmbeddedResource Include="Content\ruin-event-missions-native-v1.json" Condition="Exists('Content\ruin-event-missions-native-v1.json')"
+                      LogicalName="LostFlag.RuinEventMissions" />
+    <EmbeddedResource Include="Content\raid-event-missions-native-v1.json" Condition="Exists('Content\raid-event-missions-native-v1.json')"
+                      LogicalName="LostFlag.RaidEventMissions" />
+    <EmbeddedResource Include="Content\ruin-shard-currencies-native.json" Condition="Exists('Content\ruin-shard-currencies-native.json')" LogicalName="LostFlag.RuinShardCurrencies" />
+    <EmbeddedResource Include="Content\ruin-key-exchange-entries-native.json" Condition="Exists('Content\ruin-key-exchange-entries-native.json')"
+                      LogicalName="LostFlag.RuinKeyExchangeEntries" />
+    <EmbeddedResource Include="Content\totalwar-event-boosts-native.json" Condition="Exists('Content\totalwar-event-boosts-native.json')" LogicalName="LostFlag.TotalWarEventBoosts" />
+    <EmbeddedResource Include="Content\totalwar-wiki-shops.json" Condition="Exists('Content\totalwar-wiki-shops.json')" LogicalName="LostFlag.TotalWarWikiShops" />
+    <EmbeddedResource Include="Content\raid-wiki-shops.json" Condition="Exists('Content\raid-wiki-shops.json')" LogicalName="LostFlag.RaidWikiShops" />
+    <EmbeddedResource Include="Content\raid-contribution-effects-740-v1.json" Condition="Exists('Content\raid-contribution-effects-740-v1.json')" LogicalName="LostFlag.RaidContributionEffects" />
+    <EmbeddedResource Include="Content\rescue-request-settings-native57601-v1.json" Condition="Exists('Content\rescue-request-settings-native57601-v1.json')"
+                      LogicalName="LostFlag.NativeRescueRequestSettings" />
+    <EmbeddedResource Include="Content\red-white-expedition-master56002-v1.json" Condition="Exists('Content\red-white-expedition-master56002-v1.json')"
+                      LogicalName="LostFlag.RedWhiteExpeditions" />
+    <EmbeddedResource Include="Content\permanent-expedition-drops-master56002-v1.json" Condition="Exists('Content\permanent-expedition-drops-master56002-v1.json')"
+                      LogicalName="LostFlag.PermanentExpeditionDrops" />
+    <EmbeddedResource Include="Content\launch-event-shops-wiki-v1.json" Condition="Exists('Content\launch-event-shops-wiki-v1.json')"
+                      LogicalName="LostFlag.LaunchEventShops" />
+    <EmbeddedResource Include="Content\followup-event-shop-mapping-740.json" Condition="Exists('Content\followup-event-shop-mapping-740.json')"
+                      LogicalName="LostFlag.FollowupEventShops" />
+    <EmbeddedResource Include="Content\followup-login-evidence-740.json" Condition="Exists('Content\followup-login-evidence-740.json')"
+                      LogicalName="LostFlag.FollowupLoginEvidence" />
+    <Content Update="Content\event-activity-profiles-v1.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\event-activity-profiles-v1.json" Condition="Exists('Content\event-activity-profiles-v1.json')"
+                      LogicalName="LostFlag.EventActivityProfiles" />
+    <EmbeddedResource Include="Content\followup-event-bonuses-740.json" Condition="Exists('Content\followup-event-bonuses-740.json')"
+                      LogicalName="LostFlag.FollowupEventBonuses" />
+    <EmbeddedResource Include="Content\followup-event-stage-phases-740.json" Condition="Exists('Content\followup-event-stage-phases-740.json')"
+                      LogicalName="LostFlag.FollowupEventStagePhases" />
+    <EmbeddedResource Include="Content\launch-event-story-rewards-master57701-v1.json" Condition="Exists('Content\launch-event-story-rewards-master57701-v1.json')"
+                      LogicalName="LostFlag.LaunchEventStoryRewards" />
+    <EmbeddedResource Include="Content\event-story-rewards-master57701-v1.json" Condition="Exists('Content\event-story-rewards-master57701-v1.json')"
+                      LogicalName="LostFlag.EventStoryRewards" />
+    <EmbeddedResource Include="Content\story-episode-rewards-master57701-v1.json" Condition="Exists('Content\story-episode-rewards-master57701-v1.json')"
+                      LogicalName="LostFlag.StoryEpisodeRewards" />
+    <Content Update="Content\launch-event-stage-closure-v1.json;Content\recovered-events-740-master-candidate-v2.json;Content\launch-event-stage-closure-followup-v1.json;Content\recovered-followup-events-740.json;Content\followup-event-stage-rewards-740.json;appsettings.LaunchCandidate.json;appsettings.FollowupActivitiesCandidate.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\character-stories-master57701-v1.json" Condition="Exists('Content\character-stories-master57701-v1.json')"
+                      LogicalName="LostFlag.CompleteCharacterStories" />
+    <EmbeddedResource Include="Content\character-missions-v1.json" Condition="Exists('Content\character-missions-v1.json')"
+                      LogicalName="LostFlag.CharacterMissions" />
+    <Content Update="Content\recovered-ruin-exploration-740.json;Content\recovered-ruin-prologues-740.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Content\recovered-raid-740.json;Content\recovered-totalwar-740.json;Content\recovered-treasure-740.json;Content\recovered-synonym-740.json;Content\recovered-artifact-740.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\normal-shop-products-local-v1.json" Condition="Exists('Content\normal-shop-products-local-v1.json')"
+                      LogicalName="LostFlag.NormalShopProducts" />
+    <EmbeddedResource Include="Content\normal-shop-products-local-v2.json" Condition="Exists('Content\normal-shop-products-local-v2.json')"
+                      LogicalName="LostFlag.NormalShopProductsV2" />
+    <EmbeddedResource Include="Content\normal-shop-products-local-v3.json" Condition="Exists('Content\normal-shop-products-local-v3.json')"
+                      LogicalName="LostFlag.NormalShopProductsV3" />
+    <EmbeddedResource Include="Content\koikoi-shop-products-local-v1.json" Condition="Exists('Content\koikoi-shop-products-local-v1.json')"
+                      LogicalName="LostFlag.KoikoiShopProducts" />
+    <EmbeddedResource Include="Content\item-sale-prices-local-v1.json" Condition="Exists('Content\item-sale-prices-local-v1.json')"
+                      LogicalName="LostFlag.ItemSalePrices" />
+    <Content Update="Content\event-native-combat-dependency-ledger-740-v2.json;Content\release-manifest-event1-ten-stage.json;Content\resource-overrides-event1-ten-stage.json;appsettings.LfP9Event1TenStage.json"
+             CopyToOutputDirectory="Never"
+             CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Content\alpha-playable-unit-catalog.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\unit-voice-publication-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\equipment-catalog-57701.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\koikoi-master-57002-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\equipment-progression-57701.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\mainline-stage-ledger-740-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\native-combat-dependency-ledger-740-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\ordinary-mainline-drop-master-57601.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\battle-growth-41802.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\unit-promotion-master-57201.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\unit-rank-progression-57201.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Content\unit-skill-progression-57701-v2.json" Condition="Exists('Content\unit-skill-progression-57701-v2.json')"
+                      LogicalName="LostFlag.UnitSkillProgressionV2" />
+    <None Update="Content\unit-skill-progression-57701-v2.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\unit-skill-progression-57701.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\gacha-presentation-v1.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\gacha-90010-catalog.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\followup-gacha-catalog-740.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\followup-gacha-presentation-740.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\normal-gacha-prize-catalog-57201.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\normal-gacha-client-closure-57201.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\normal-gacha-character-story-evidence-57201.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\event-native-combat-physical-resource-closure-740-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\followup-event-evidence-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\remaining-event-inventory-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\followup-wiki-evidence-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\followup-event-drop-boxes-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\followup-login-evidence-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\followup-mission-recovery-report-740.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\event-story-direction-voice-evidence-740-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\event-story-direction-voice-evidence-740-v2.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\event-story-direction-voice-evidence-740-v3.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Content\event-story-direction-voice-evidence-740-v4.json"
+             CopyToOutputDirectory="Never"
+             CopyToPublishDirectory="Never" />
+    <None Update="Content\story-command-dispatcher-evidence-740-v1.json"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\**\*.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010010\direction_5802.pack"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010011\direction_5802.pack"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010012\direction_5802.pack"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010013\direction_5802.pack"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010014\direction_5802.pack"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+    <None Update="Content\translations\**\*.jsonl"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LostFlagEvent1TenStage)' == 'true'">
+    <Content Update="Content\event-native-combat-dependency-ledger-740-v2.json;Content\release-manifest-event1-ten-stage.json;Content\resource-overrides-event1-ten-stage.json;appsettings.LfP9Event1TenStage.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Content\event-story-direction-voice-evidence-740-v4.json"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010010\direction_5802.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010011\direction_5802.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010012\direction_5802.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010013\direction_5802.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Content\localized-resources\zh-Hans\lf-p9e-zh-Hans-v1\StoryData\30010014\direction_5802.pack"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PrivateCatalog Include="Content\npc-rescue-fixed-v1.json;Content\ruin-shard-offers-evidence.json;Content\shared-rerun-event-bonuses-740.json;Content\battle-start-mechanisms-740.json;Content\rescue-request-settings-local-event-v1.json;Content\rescue-request-settings-local-ruin-v1.json;Content\holiday-letters-chongyang-2026.json;Content\event-pt-shop-supplements-20261020.json;Content\unit-voice-unlocks-master57201-v1.json;Content\event-drop-master-57601.json;Content\followup-event-drop-master-740.json;Content\red-white-battle-drops-57601.json;Content\launch-event-missions-master57201-v1.json;Content\followup-event-missions-740.json;Content\specialized-gameplay-missions-native-v1.json;Content\ruin-event-missions-native-v1.json;Content\raid-event-missions-native-v1.json;Content\ruin-shard-currencies-native.json;Content\ruin-key-exchange-entries-native.json;Content\totalwar-event-boosts-native.json;Content\totalwar-wiki-shops.json;Content\raid-wiki-shops.json;Content\raid-contribution-effects-740-v1.json;Content\rescue-request-settings-native57601-v1.json;Content\red-white-expedition-master56002-v1.json;Content\permanent-expedition-drops-master56002-v1.json;Content\launch-event-shops-wiki-v1.json;Content\followup-event-shop-mapping-740.json;Content\followup-login-evidence-740.json;Content\event-activity-profiles-v1.json;Content\followup-event-bonuses-740.json;Content\followup-event-stage-phases-740.json;Content\launch-event-story-rewards-master57701-v1.json;Content\event-story-rewards-master57701-v1.json;Content\story-episode-rewards-master57701-v1.json;Content\character-stories-master57701-v1.json;Content\character-missions-v1.json;Content\normal-shop-products-local-v1.json;Content\normal-shop-products-local-v2.json;Content\normal-shop-products-local-v3.json;Content\koikoi-shop-products-local-v1.json;Content\item-sale-prices-local-v1.json;Content\unit-skill-progression-57701-v2.json" />
+  </ItemGroup>
+  <Target Name="RequirePrivateCatalogs" BeforeTargets="PrepareForPublish">
+    <Error Condition="!Exists('%(PrivateCatalog.Identity)')" Text="Publishing needs an authorized content bundle. See README.md." />
+  </Target>
+</Project>
